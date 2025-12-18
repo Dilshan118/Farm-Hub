@@ -1,0 +1,230 @@
+/* Scoped styles for Farm Management Module */
+/* Using .farm-module-wrapper to scope global variables if possible, but CSS variables are global usually. 
+   We will prefix variables with --farm- to avoid collision if necessary, or just rely on cascade if isolated.
+*/
+
+:root {
+  /* Base 60%: sunlit meadow */
+  --farm-bg: #f5f9f3;
+  --farm-surface: #ffffff;
+  --farm-surface-2: #edf5e8;
+  --farm-text: #102417;
+  --farm-muted: #5b6f5e;
+
+  /* Primary 30%: leafy canopies */
+  --farm-primary: #3c8d40;
+  --farm-primary-dark: #2f6f32;
+  --farm-primary-soft: #58a35f;
+
+  /* Accent 10%: harvest gold */
+  --farm-accent: #d6a84f;
+  --farm-accent-dark: #b88632;
+  --farm-highlight: #faefd6;
+
+  --farm-border: #d5e2d3;
+  --farm-ring: rgba(60, 141, 64, 0.25);
+
+  /* Sidebar theme */
+  --farm-sidebar-from: #162d1d;
+  --farm-sidebar-to: #3f7d42;
+  --farm-sidebar-text: #2f3d31;
+  --farm-sidebar-active-bg: rgba(60, 141, 64, 0.18);
+  --farm-sidebar-active-border: rgba(60, 141, 64, 0.4);
+  --farm-sidebar-active-text: #1f331f;
+
+  --farm-radius: 16px;
+  --farm-shadow: 0 18px 34px rgba(18, 39, 26, 0.1);
+}
+
+.farm-module {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: var(--farm-text);
+  background:
+    radial-gradient(1100px 520px at -12% -10%, rgba(60,141,64,0.12), transparent 65%),
+    radial-gradient(880px 480px at 108% -12%, rgba(214,168,79,0.18), transparent 65%),
+    var(--farm-bg);
+  min-height: 100vh;
+  position: relative;
+}
+
+.farm-module * { box-sizing: border-box; }
+
+.farm-card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.86), rgba(255,255,255,0.98));
+  border: 1px solid rgba(16,36,23,0.06);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 24px 40px rgba(20,48,30,0.08);
+  backdrop-filter: blur(16px) saturate(130%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.farm-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 48px rgba(20,48,30,0.12);
+}
+
+.farm-btn {
+  appearance: none;
+  border: 0;
+  background: linear-gradient(135deg, var(--farm-primary), var(--farm-primary-dark));
+  color: #f6faf2;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.05s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 22px rgba(16,36,23,0.22);
+  display: inline-block;
+}
+.farm-btn:hover {
+  filter: brightness(1.02);
+}
+.farm-btn:active {
+  transform: translateY(1px);
+}
+.farm-btn.secondary {
+  background: #fff;
+  color: var(--farm-primary);
+  border: 1px solid var(--farm-border);
+  box-shadow: none;
+}
+.farm-btn.secondary:hover {
+  background: var(--farm-surface-2);
+}
+.farm-btn.danger {
+  background: #ef4444;
+}
+.farm-btn.accent {
+  background: linear-gradient(135deg, var(--farm-accent), var(--farm-accent-dark));
+  color: #102417;
+  box-shadow: 0 10px 24px rgba(214, 168, 79, 0.28);
+}
+.farm-btn.tiny {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.farm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.farm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.farm-field label { font-weight: 600; }
+.farm-field input, .farm-field select, .farm-input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #c8d8c6;
+  background: #fff;
+}
+.farm-field input:focus, .farm-field select:focus, .farm-input:focus {
+  outline: none;
+  border-color: var(--farm-primary);
+  box-shadow: 0 0 0 4px var(--farm-ring);
+}
+
+.farm-muted {
+  color: var(--farm-muted);
+}
+
+.farm-status-new { background: #e6f5ea; color: #2f6f32; }
+.farm-status-assigned { background: #faefd6; color: #b88632; }
+.farm-status-accepted { background: #e6f5ea; color: #2f6f32; }
+.farm-status-rejected { background: #fef2f2; color: #991b1b; }
+.farm-status-completed { background: #e6f6ea; color: #2f6f32; }
+.farm-status-pickup_en_route { background: #fceed6; color: #8b5a1b; }
+.farm-status-picked_up { background: #e5f6e6; color: #2f6f32; }
+.farm-status-delivery_en_route { background: #fceed6; color: #8b5a1b; }
+.farm-status-delivered { background: #e4f3e6; color: #2f6f32; }
+
+.farm-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Dashboard Components */
+.farm-dashboard {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+.farm-sidebar {
+  background: rgba(241, 246, 239, 0.9);
+  color: var(--farm-sidebar-text);
+  border-right: 1px solid rgba(209, 223, 211, 0.7);
+  padding: 26px 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  backdrop-filter: blur(18px);
+}
+.farm-main {
+  padding: 24px;
+}
+.farm-hero {
+  background: linear-gradient(135deg, rgba(60, 141, 64, 0.94), rgba(20, 48, 30, 0.9));
+  color: #f4f8f0;
+  padding: 24px 28px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--farm-shadow);
+}
+.farm-hero h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; color: #f4f8f0; }
+
+.farm-stat-card {
+  background: var(--farm-surface);
+  border: 1px solid rgba(16,36,23, 0.06);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 18px 32px rgba(20,48,30, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+.farm-stat-card .value {
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 6px;
+  color: var(--farm-primary);
+}
+
+.farm-nav button {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--farm-sidebar-text);
+  border: 1px solid rgba(209, 223, 211, 0.65);
+  padding: 12px 16px;
+  border-radius: 14px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.farm-nav button.active {
+  background: var(--farm-sidebar-active-bg);
+  color: var(--farm-sidebar-active-text);
+  border-color: var(--farm-sidebar-active-border);
+}
+
+.farm-list-item {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr 1.2fr 0.9fr 1.2fr 200px;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--farm-border);
+  align-items: center;
+}
+.farm-list-item.header {
+  background: linear-gradient(135deg, rgba(16,36,23,0.12), rgba(214,168,79,0.15));
+  font-weight: 700;
+  border-radius: var(--farm-radius) var(--farm-radius) 0 0;
+}
