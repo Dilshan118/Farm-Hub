@@ -193,21 +193,9 @@ const menuSections = [
     icon: BookOpen,
   },
   {
-    title: "Overview",
-    url: "/farm/admin",
+    title: "Driver Dashboard",
+    url: "/admin/dashboard/drivers",
     icon: Calendar,
-    isSubTopic: true,
-  },
-  {
-    title: "Orders",
-    url: "/farm/admin/orders",
-    icon: MessageSquare,
-    isSubTopic: true,
-  },
-  {
-    title: "Drivers",
-    url: "/farm/admin/drivers",
-    icon: Video,
     isSubTopic: true,
   },
 ];

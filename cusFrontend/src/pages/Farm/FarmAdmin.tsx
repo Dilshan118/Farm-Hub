@@ -17,8 +17,7 @@ import {
 import FarmOrderForm from '../../components/Farm/FarmOrderForm'
 import FarmOrderList from '../../components/Farm/FarmOrderList'
 import FarmSidebar from '../../components/Farm/FarmSidebar'
-import FarmDriverForm from '../../components/Farm/FarmDriverForm'
-import FarmDriverList from '../../components/Farm/FarmDriverList'
+import AdminDrivers from './AdminDrivers'
 import { Order, Driver, ACTIVE_STATUSES, COMPLETED_STATUSES } from '../../types/farm'
 
 export default function FarmAdmin() {
@@ -228,16 +227,7 @@ export default function FarmAdmin() {
 
                 <div style={{ marginTop: 20 }}>
                     {active === 'Drivers' && (
-                        <div className="farm-card">
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-                                <h2 style={{ margin: 0 }}>Driver Management</h2>
-                                <button className="farm-btn secondary" onClick={reloadDrivers}>Refresh Drivers</button>
-                            </div>
-                            <FarmDriverForm onSubmit={handleCreateDriver} />
-                            <div style={{ marginTop: 20 }}>
-                                <FarmDriverList drivers={drivers} onDelete={handleDeleteDriver} onResetPassword={handleResetDriverPassword} />
-                            </div>
-                        </div>
+                        <AdminDrivers />
                     )}
 
                     {active === 'Orders' && (

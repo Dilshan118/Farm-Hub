@@ -70,6 +70,7 @@ import WorkHours from "./pages/admin/WorkHours";
 import Tasks from "./pages/admin/Tasks";
 import Employees from "./pages/admin/Employees";
 import Salary from "./pages/admin/Salary";
+import DriverManagement from "./pages/admin/DriverManagement";
 
 // Farm Management Pages
 import FarmAdmin from "./pages/Farm/FarmAdmin";
@@ -182,6 +183,7 @@ function AppRoutes() {
           <Route path="tasks" element={<Tasks />} />
           <Route path="employees" element={<Employees />} />
           <Route path="salary" element={<Salary />} />
+          <Route path="drivers" element={<DriverManagement />} />
           <Route path="bookings" element={<AdminBookings />} />
           <Route path="student-feedback" element={<AdminFeedback />} />
           <Route path="live-session" element={<AdminLiveSession />} />
